@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-sinf darsliklari</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f2f2f2;
+}
+
+header{
+  background:#1e88e5;
+  color:#fff;
+  padding:15px;
+}
+
+.container{
+  padding:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  font-size:16px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+li{
+  background:#fff;
+  padding:10px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+li:hover{
+  background:#e3f2fd;
+}
+
+#viewer{
+  margin-top:15px;
+}
+
+iframe{
+  width:100%;
+  height:600px;
+  border:none;
+}
+
+@media (max-width:600px){
+  iframe{ height:400px; }
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<header>
+  <h2>📘 9-sinf darsliklari</h2>
+</header>
+
+<div class="container">
+
+  <!-- 🔍 QIDIRUV -->
+  <input type="text" id="search" placeholder="Fanni qidiring..." onkeyup="searchBook()">
+
+  <ul id="bookList">
+    <li onclick="openPDF('matematika-9.pdf')">Matematika</li>
+    <li onclick="openPDF('ona-tili-9.pdf')">Ona tili</li>
+    <li onclick="openPDF('fizika-9.pdf')">Fizika</li>
+    <li onclick="openPDF('kimyo-9.pdf')">Kimyo</li>
+    <li onclick="openPDF('biologiya-9.pdf')">Biologiya</li>
+  </ul>
+
+  <div id="viewer">
+    <iframe id="pdfFrame"></iframe>
+  </div>
+</div>
+
+<script>
+function openPDF(file){
+  document.getElementById("pdfFrame").src = "pdf/" + file;
+}
+
+function searchBook(){
+  let input = document.getElementById("search").value.toLowerCase();
+  let items = document.querySelectorAll("#bookList li");
+
+  items.forEach(li=>{
+    li.style.display = li.innerText.toLowerCase().includes(input)
+      ? "block"
+      : "none";
+  });
+}
+</script>
+
+</body>
+</html>7<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>9-sinf darsliklari</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f4f4f4;
+}
+
+header{
+  background:#222;
+  color:#fff;
+  padding:15px;
+}
+
+.container{
+  padding:15px;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  background:#fff;
+  margin-bottom:10px;
+  padding:10px;
+  border-radius:6px;
+}
+
+a{
+  color:#0a7cff;
+  text-decoration:none;
+  margin-right:10px;
+  font-weight:bold;
+}
+
+#viewer{
+  margin-top:30px;
+}
+
+iframe{
+  width:100%;
+  height:600px;
+  border:1px solid #ccc;
+  background:#fff;
+}
+
+footer{
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  margin-top:30px;
+}
+</style>
+
+<script>
+function openPDF(file) {
+  var pdf = document.getElementById("pdfFrame");
+  pdf.src = file;
+  pdf.style.width = "100%";
+  pdf.style.height = "600px";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 9-sinf darsliklari</h1>
+</header>
+
+<div class="container">
+
+<ul>
+  <li>
+    <b>Matematika</b><br>
+    <a href="#" onclick="openPDF('pdf/matematika-9.pdf')">📖 O‘qish</a>
+    <a href="pdf/matematika-9.pdf" download>⬇️ Yuklab olish</a>
+  </li>
+
+  <li>
+    <b>Fizika</b><br>
+    <a href="#" onclick="openPDF('pdf/fizika-9.pdf')">📖 O‘qish</a>
+    <a href="pdf/fizika-9.pdf" download>⬇️ Yuklab olish</a>
+  </li>
+
+  <li>
+    <b>Ona tili</b><br>
+    <a href="#" onclick="openPDF('pdf/ona-tili-9.pdf')">📖 O‘qish</a>
+    <a href="pdf/ona-tili-9.pdf" download>⬇️ Yuklab olish</a>
+  </li>
+
+  <li>
+    <b>Tarix</b><br>
+    <a href="#" onclick="openPDF('pdf/tarix-9.pdf')">📖 O‘qish</a>
+    <a href="pdf/tarix-9.pdf" download>⬇️ Yuklab olish</a>
+  </li>
+
+  <li>
+    <b>Biologiya</b><br>
+    <a href="#" onclick="openPDF('pdf/biologiya-9.pdf')">📖 O‘qish</a>
+    <a href="pdf/biologiya-9.pdf" download>⬇️ Yuklab olish</a>
+  </li>
+</ul>
+
+<!-- PDF pastda ochiladi -->
+<div id="viewer">
+  <h2>📄 Darslik</h2>
+  <embed id="pdfFrame" type="application/pdf">
+</div>
+  <body>
+    <h2>9-sinf Matematika darsligi</h2>
+
+<iframe 
+  src="pdf/matematika-9.pdf"
+  width="100%"
+  height="600px"
+  style="border:none;">
+</iframe>
+  </body>
+</div>
+
+<footer>
+© 2026 Roʻzimov Murzo
+</footer>
+
+</body>
+</html>
+
+  
+  
+  
+
+     
+        
+  
+  
+ 
+
+      
+  
+
+
